@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdint.h>
+#include "driver/twai.h"
 
 // ============================================================================
 // DECODED INS STATE
@@ -39,11 +40,14 @@ struct InsData {
     uint32_t rxFrames    = 0;
 };
 
-// Initializes CAN/TWAI for the Xsens INS and verifies initial bus traffic.
+// Verifies initial INS CAN reception (requires initCanBus() to have succeeded).
 bool initINS();
 
-// Polls incoming CAN frames, decodes INS messages, and performs periodic CAN recovery.
+// Polls the shared CAN bus and updates INS state.
 void updateINS();
+
+// Decodes a single received CAN frame if it belongs to the Xsens INS.
+void handleInsCanMessage(const twai_message_t &msg);
 
 // Returns the latest decoded INS telemetry snapshot.
 const InsData &getInsData();
